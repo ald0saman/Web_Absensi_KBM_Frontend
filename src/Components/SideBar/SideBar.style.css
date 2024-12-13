@@ -1,0 +1,141 @@
+div.sidebar {
+    width: 260px;
+    height: 100%;
+    background-color: #fff;
+    box-shadow: 0px 0px 5px rgba(175, 175, 175, 0.25);
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    z-index: 10;
+    transition: left 0.5s ease-in-out;
+}
+
+div.sidebar .sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 15px;
+    height: 70px;
+}
+
+div.sidebar .sidebar-brand img {
+    width: 75%;
+}
+
+div.sidebar .sidebar-brand .sidebar-close-button {
+    cursor: pointer;
+    display: none;
+}
+
+div.sidebar .sidebar-nav {
+    padding: 0px 15px;
+}
+
+div.sidebar .sidebar-nav ul.sidebar-nav-list {
+    list-style: none;
+    padding: 0px 0px;
+}
+
+div.sidebar .sidebar-nav ul.sidebar-nav-list li.nav-small-cap {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 7px 0;
+    line-height: 26px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #111c2d;
+}
+
+div.sidebar .sidebar-nav ul.sidebar-nav-list li.sidebar-item div.sidebar-link {
+    display: flex;
+    font-size: 1rem;
+    white-space: nowrap;
+    align-items: center;
+    line-height: 26px;
+    position: relative;
+    padding: 9px 16px;
+    border-radius: 30px;
+    gap: 15px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+div.sidebar .sidebar-nav ul.sidebar-nav-list li.sidebar-item div.sidebar-link.active {
+    background-color: #fff4cc;
+    color: #ffc700;
+}
+
+div.sidebar .sidebar-nav ul.sidebar-nav-list li.sidebar-item div.sidebar-link:hover {
+    color: #ffc700;
+}
+
+/* Desktop dan Laptop besar (>= 1200px) */
+@media only screen and (min-width: 1200px) {
+    /* Gaya CSS khusus untuk desktop besar atau laptop besar */
+}
+
+/* Laptop standar dan tablet landscape (antara 992px dan 1199px) */
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    /* Gaya CSS khusus untuk laptop atau tablet dalam orientasi landscape */
+    div.sidebar {
+        left: -260px;
+    }
+    
+    div.sidebar.active {
+        left: 0px;
+    }
+    
+    div.sidebar .sidebar-brand .sidebar-close-button {
+        display: contents;
+    }
+}
+
+/* Tablet portrait (antara 768px dan 991px) */
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    /* Gaya CSS khusus untuk tablet dalam orientasi portrait */
+    div.sidebar {
+        left: -260px;
+    }
+    
+    div.sidebar.active {
+        left: 0px;
+    }
+    
+    div.sidebar .sidebar-brand .sidebar-close-button {
+        display: contents;
+    }
+}
+
+/* Handphone (antara 576px dan 767px) */
+@media only screen and (min-width: 576px) and (max-width: 767px) {
+    /* Gaya CSS khusus untuk handphone */
+    div.sidebar {
+        left: -260px;
+    }
+    
+    div.sidebar.active {
+        left: 0px;
+    }
+    
+    div.sidebar .sidebar-brand .sidebar-close-button {
+        display: contents;
+    }
+}
+
+/* Handphone kecil (< 576px) */
+@media only screen and (max-width: 575px) {
+    /* Gaya CSS khusus untuk handphone kecil */
+    div.sidebar {
+        left: -260px;
+    }
+    
+    div.sidebar.active {
+        left: 0px;
+    }
+
+    div.sidebar .sidebar-brand .sidebar-close-button {
+        display: contents;
+    }
+}

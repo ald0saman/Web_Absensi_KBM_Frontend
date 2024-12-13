@@ -1,0 +1,104 @@
+section.sign_in {
+    background-color: #eff4fa;
+}
+
+section.sign_in .container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+section.sign_in .container .card {
+    border: 0px;
+    background-color: transparent;
+}
+
+section.sign_in .container .card .card-body {
+    background-color: #fff;
+    border-radius: 24px;
+    box-shadow: 0px 0px 5px rgba(175, 175, 175, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+section.sign_in .container .card .card-body img {
+    width: 50%;
+    padding: 15px 0px;
+}
+
+section.sign_in .container .card .card-body p {
+    color: #111C2D99;
+    font-size: 1.125rem;
+    font-family: sans-serif;
+}
+
+section.sign_in .container .card .card-body form {
+    width: 100%;
+}
+
+section.sign_in .container .card .card-body form div label {
+    font-weight: bold;
+}
+
+section.sign_in .container .card .card-body form button {
+    width: 100%;
+    margin: 15px 0px;
+    padding: 10px 0px;
+    font-weight: bold;
+    border-radius: 9px;
+    border-color: #ffc700;
+    background-color: #ffc700;
+    color: #202020;
+}
+
+section.sign_in .container .card .card-body form button:hover {
+    border-color: #dbac00;
+    background-color: #dbac00;
+}
+
+/* Desktop dan Laptop besar (>= 1200px) */
+@media only screen and (min-width: 1200px) {
+    /* Gaya CSS khusus untuk desktop besar atau laptop besar */
+    section.sign_in .container .card {
+        width: 50%;
+    }
+}
+
+/* Laptop standar dan tablet landscape (antara 992px dan 1199px) */
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    /* Gaya CSS khusus untuk laptop atau tablet dalam orientasi landscape */
+    section.sign_in .container .card {
+        width: 50%;
+    }
+}
+
+/* Tablet portrait (antara 768px dan 991px) */
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    /* Gaya CSS khusus untuk tablet dalam orientasi portrait */
+    section.sign_in .container .card {
+        width: 75%;
+    }
+}
+
+/* Handphone (antara 576px dan 767px) */
+@media only screen and (min-width: 576px) and (max-width: 767px) {
+    /* Gaya CSS khusus untuk handphone */
+    section.sign_in .container .card {
+        width: 100%;
+    }
+}
+
+/* Handphone kecil (< 576px) */
+@media only screen and (max-width: 575px) {
+    /* Gaya CSS khusus untuk handphone kecil */
+    section.sign_in .container .card {
+        width: 100%;
+    }
+    section.sign_in .container .card .card-body img {
+        width: 75%;
+    }
+}

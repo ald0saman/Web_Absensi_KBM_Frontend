@@ -1,0 +1,67 @@
+section.absensi-guru-show {
+    width: 100%;
+    height: 100vh;
+    background-color: #eff4fa;
+}
+
+section.absensi-guru-show .body-wrapper {
+    width: calc(100% - 260px);
+    height: calc(100% - 70px);
+    position: fixed;
+    top: 70px;
+    left: 260px;
+    overflow-y: scroll;
+    transition: left 0.5s ease-in-out;
+}
+
+section.absensi-guru-show .body-wrapper .body-wrapper-inner {
+    padding: 25px;
+}
+
+section.absensi-guru-show .body-wrapper .body-wrapper-inner .absensi-guru-show-card {
+    border: 0px;
+    border-radius: 24px;
+    box-shadow: 0px 0px 5px rgba(175, 175, 175, 0.25);
+    background-color: #fff;
+}
+
+/* Desktop dan Laptop besar (>= 1200px) */
+@media only screen and (min-width: 1200px) {
+    /* Gaya CSS khusus untuk desktop besar atau laptop besar */
+}
+
+/* Laptop standar dan tablet landscape (antara 992px dan 1199px) */
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    /* Gaya CSS khusus untuk laptop atau tablet dalam orientasi landscape */
+    section.absensi-guru-show .body-wrapper {
+        width: 100%;
+        left: 0px;
+    }
+}
+
+/* Tablet portrait (antara 768px dan 991px) */
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    /* Gaya CSS khusus untuk tablet dalam orientasi portrait */
+    section.absensi-guru-show .body-wrapper {
+        width: 100%;
+        left: 0px;
+    }
+}
+
+/* Handphone (antara 576px dan 767px) */
+@media only screen and (min-width: 576px) and (max-width: 767px) {
+    /* Gaya CSS khusus untuk handphone */
+    section.absensi-guru-show .body-wrapper {
+        width: 100%;
+        left: 0px;
+    }
+}
+
+/* Handphone kecil (< 576px) */
+@media only screen and (max-width: 575px) {
+    /* Gaya CSS khusus untuk handphone kecil */
+    section.absensi-guru-show .body-wrapper {
+        width: 100%;
+        left: 0px;
+    }
+}

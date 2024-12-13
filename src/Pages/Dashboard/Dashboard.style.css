@@ -1,0 +1,120 @@
+section.dashboard {
+    width: 100%;
+    height: 100vh;
+    background-color: #eff4fa;
+}
+
+section.dashboard .body-wrapper {
+    width: calc(100% - 260px);
+    height: calc(100% - 70px);
+    position: fixed;
+    top: 70px;
+    left: 260px;
+    overflow-y: scroll;
+    transition: left 0.5s ease-in-out;
+}
+
+section.dashboard .body-wrapper .body-wrapper-inner {
+    padding: 25px;
+}
+
+section.dashboard .body-wrapper .body-wrapper-inner .jadwal-piket,
+section.dashboard .body-wrapper .body-wrapper-inner .leaderboard {
+    border: 0px;
+    border-radius: 24px;
+    background-color: #ffffff;
+    box-shadow: 0px 0px 5px rgba(175, 175, 175, 0.25);
+}
+
+section.dashboard .body-wrapper .body-wrapper-inner .total-guru {
+    border: 0px;
+    border-radius: 24px;
+    background-color: #ffdfe8;
+}
+
+section.dashboard .body-wrapper .body-wrapper-inner .total-siswa {
+    border: 0px;
+    border-radius: 24px;
+    background-color: #e8e0f9;
+}
+
+section.dashboard .body-wrapper .body-wrapper-inner .total-guru .card-body,
+section.dashboard .body-wrapper .body-wrapper-inner .total-siswa .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+section.dashboard .body-wrapper .body-wrapper-inner .total-guru .card-body .icon {
+    background-color: #ff5a8a;
+    border-radius: 50px;
+    padding: 10px;
+    width: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+section.dashboard .body-wrapper .body-wrapper-inner .total-siswa .card-body .icon {
+    background-color: #8e64e3;
+    border-radius: 50px;
+    padding: 10px;
+    width: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+section.dashboard .body-wrapper .body-wrapper-inner .total-guru .card-body .text h5,
+section.dashboard .body-wrapper .body-wrapper-inner .total-siswa .card-body .text h5 {
+    color: #111c2d;
+    font-weight: normal;
+}
+
+section.dashboard .body-wrapper .body-wrapper-inner .total-guru .card-body h1,
+section.dashboard .body-wrapper .body-wrapper-inner .total-siswa .card-body h1 {
+    font-size: 50px;
+    margin: 0px;
+}
+
+/* Desktop dan Laptop besar (>= 1200px) */
+@media only screen and (min-width: 1200px) {
+    /* Gaya CSS khusus untuk desktop besar atau laptop besar */
+}
+
+/* Laptop standar dan tablet landscape (antara 992px dan 1199px) */
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    /* Gaya CSS khusus untuk laptop atau tablet dalam orientasi landscape */
+    section.dashboard .body-wrapper {
+        width: 100%;
+        left: 0px;
+    }
+}
+
+/* Tablet portrait (antara 768px dan 991px) */
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    /* Gaya CSS khusus untuk tablet dalam orientasi portrait */
+    section.dashboard .body-wrapper {
+        width: 100%;
+        left: 0px;
+    }
+}
+
+/* Handphone (antara 576px dan 767px) */
+@media only screen and (min-width: 576px) and (max-width: 767px) {
+    /* Gaya CSS khusus untuk handphone */
+    section.dashboard .body-wrapper {
+        width: 100%;
+        left: 0px;
+    }
+}
+
+/* Handphone kecil (< 576px) */
+@media only screen and (max-width: 575px) {
+    /* Gaya CSS khusus untuk handphone kecil */
+    section.dashboard .body-wrapper {
+        width: 100%;
+        left: 0px;
+    }
+}
