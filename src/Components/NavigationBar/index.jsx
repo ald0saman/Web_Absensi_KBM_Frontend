@@ -27,7 +27,7 @@ const NavigationBar = () => {
                 </div>
                 <div className="navbar-user ms-auto">
                     <h6>{usersData?.name}</h6>
-                    <img src={`${process.env.REACT_APP_API_URL}/storage/User_Profile.png`} alt={usersData?.name} className="rounded-circle" />
+                    <img src="/User_Profile.png" alt={usersData?.name} className="rounded-circle" />
                 </div>
             </nav>
         </header>
