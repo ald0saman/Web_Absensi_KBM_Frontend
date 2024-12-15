@@ -16,7 +16,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 // Function
-import { isKepalaSekolah } from "../../../Function/checkPermission";
+import { isKepalaSekolah, isWaliKelas } from "../../../Function/checkPermission";
 
 // React Bootstrap
 import { Button, Form, Modal, Spinner, Table, Placeholder } from "react-bootstrap";
@@ -91,7 +91,7 @@ const PageKelasShow = () => {
     const [siswaStoreShow, setSiswaStoreShow] = useState(false);
 
     const handleSiswaStoreClose = () => {
-        if (!isKepalaSekolah(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData)) return 1;
 
         setSiswaStoreShow(false);
 
@@ -100,7 +100,7 @@ const PageKelasShow = () => {
     }
 
     const handleSiswaStoreShow = (data) => {
-        if (!isKepalaSekolah(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData)) return 1;
 
         setSiswaStoreShow(true);
 
@@ -109,7 +109,7 @@ const PageKelasShow = () => {
     }
 
     const handleSiswaStore = async () => {
-        if (!isKepalaSekolah(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData)) return 1;
 
         const regexSiswaNama = /^[a-zA-Z .]+$/;
 
@@ -162,7 +162,7 @@ const PageKelasShow = () => {
     const [siswaUpdateShow, setSiswaUpdateShow] = useState({ status: false, data: null});
 
     const handleSiswaUpdateClose = () => {
-        if (!isKepalaSekolah(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData)) return 1;
 
         setSiswaKelas(null);
         setSiswaNama(null);
@@ -172,7 +172,7 @@ const PageKelasShow = () => {
     }
 
     const handleSiswaUpdateShow = (data) => {
-        if (!isKepalaSekolah(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData)) return 1;
 
         setSiswaKelas(null);
         setSiswaNama(null);
@@ -182,7 +182,7 @@ const PageKelasShow = () => {
     }
 
     const handleSiswaUpdate = async (data) => {
-        if (!isKepalaSekolah(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData)) return 1;
 
         const regexSiswaNama = /^[a-zA-Z .]+$/;
 
@@ -227,7 +227,7 @@ const PageKelasShow = () => {
 
     // Siswa Destroy
     const handleSiswaDestroy = (data) => {
-        if (!isKepalaSekolah(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData)) return 1;
         
         Swal.fire({
             title: "Are you sure?",
@@ -280,7 +280,7 @@ const PageKelasShow = () => {
                                         <h5 className="card-title fw-semibold m-0 p-0">Kelas {kelasData?.nama && `- ${kelasData?.nama}`}</h5>
                                     </div>
                                     <div>
-                                        {isKepalaSekolah(userData) && (
+                                        {(isKepalaSekolah(userData) || isWaliKelas(userData, kelasData)) && (
                                             <Button variant="outline-success" disabled={isLoading} onClick={handleSiswaStoreShow}>
                                                 {isLoading ? <Spinner size="sm" /> : <PlusLg />}
                                             </Button>
@@ -292,7 +292,7 @@ const PageKelasShow = () => {
                                         <tr>
                                             <th>#</th>
                                             <th>Nama</th>
-                                            {isKepalaSekolah(userData) && <th>Aksi</th>}
+                                            {(isKepalaSekolah(userData) || isWaliKelas(userData, kelasData)) && <th>Aksi</th>}
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -301,7 +301,7 @@ const PageKelasShow = () => {
                                                 <tr key={index}>
                                                     <td>{index + 1}</td>
                                                     <td>{item.nama}</td>
-                                                    {isKepalaSekolah(userData) && (
+                                                    {(isKepalaSekolah(userData) || isWaliKelas(userData, kelasData)) && (
                                                         <td>
                                                             <div className="d-flex align-items-center justify-content-center gap-1">
                                                                 <Button variant="outline-warning" disabled={isLoading} onClick={() => handleSiswaUpdateShow(item)}>
