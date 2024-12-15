@@ -3,6 +3,16 @@ export const isKepalaSekolah = (users) => {
     else return false;
 }
 
+export const isKepalaProgramKeahlian = (users, programKeahlian) => {
+    let programKeahlianUsersId = null;
+
+    if (programKeahlian?.users) programKeahlianUsersId = programKeahlian?.users.id;
+    else programKeahlianUsersId = programKeahlian?.users_id;
+
+    if (users["level"] === "Kepala Program Keahlian" && programKeahlianUsersId === users["id"]) return true;
+    else return false;
+}
+
 export const isWaliKelas = (users, kelas) => {
     let kelasUsersId = null;
 
