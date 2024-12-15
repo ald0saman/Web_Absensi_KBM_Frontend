@@ -22,7 +22,7 @@ import { Button, Spinner, Table, Modal, Form, Placeholder } from "react-bootstra
 import { PencilFill, PlusLg, TrashFill } from "react-bootstrap-icons";
 
 // Function
-import { isKepalaSekolah, isGuru } from "../../Function/checkPermission";
+import { isKepalaSekolah, isKepalaProgramKeahlian, isGuru } from "../../Function/checkPermission";
 
 // Sweet Alert 2
 import Swal from "sweetalert2";
@@ -175,7 +175,7 @@ const PageProgramKeahlian = () => {
     const [programKeahlianUpdateShow, setProgramKeahlianUpdateShow] = useState({ status: false });
 
     const handleProgramKeahlianUpdateClose = () => {
-        if (!isKepalaSekolah(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isKepalaProgramKeahlian(userData, programKeahlianData.find(item => item?.users?.id === userData?.id))) return 1;
 
         setProgramKeahlianUpdateShow({ status: false });
         setProgramKeahlianName("");
@@ -185,7 +185,7 @@ const PageProgramKeahlian = () => {
     };
 
     const handleProgramKeahlianUpdateShow = (data) => {
-        if (!isKepalaSekolah(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isKepalaProgramKeahlian(userData, programKeahlianData.find(item => item?.users?.id === userData?.id))) return 1;
 
         setProgramKeahlianUpdateShow({ status: true, data: data });
         setProgramKeahlianName("");
@@ -195,7 +195,7 @@ const PageProgramKeahlian = () => {
     };
 
     const handleProgramKeahlianUpdate = async (data) => {
-        if (!isKepalaSekolah(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isKepalaProgramKeahlian(userData, programKeahlianData.find(item => item?.users?.id === userData?.id))) return 1;
 
         const regexProgramKeahlianName = /^[a-zA-Z .]+$/;
         const regexProgramKeahlianAlias = /^[a-zA-Z .]+$/;
@@ -219,7 +219,7 @@ const PageProgramKeahlian = () => {
         const formData = new FormData();
         if (programKeahlianName) formData.append("name", programKeahlianName);
         if (programKeahlianAlias) formData.append("alias", programKeahlianAlias);
-        if (programKeahlianKepala) formData.append("users_id", programKeahlianKepala);
+        if (programKeahlianKepala && isKepalaSekolah(userData)) formData.append("users_id", programKeahlianKepala);
 
         axios.defaults.headers.common['Authorization'] = `Bearer ${accessToken}`;
         axios.defaults.headers.common['Accept'] = `application/json`;
@@ -316,7 +316,7 @@ const PageProgramKeahlian = () => {
                                             <th>Nama</th>
                                             <th>Alias</th>
                                             <th>Kepala Program Keahlian</th>
-                                            {isKepalaSekolah(userData) && <th>Aksi</th>}
+                                            {(isKepalaSekolah(userData) || isKepalaProgramKeahlian(userData, programKeahlianData.find(item => item?.users?.id === userData?.id))) && <th>Aksi</th>}
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -327,23 +327,31 @@ const PageProgramKeahlian = () => {
                                                     <td>{item.name}</td>
                                                     <td>{item.alias}</td>
                                                     <td>{item.users?.name || "-"}</td>
-                                                    {isKepalaSekolah(userData) && (
+                                                    {(isKepalaSekolah(userData) || isKepalaProgramKeahlian(userData, item)) ? (
                                                         <td>
                                                             <div className="d-flex flex-column flex-md-row align-items-center justify-content-center gap-1">
                                                                 <Button variant="outline-warning" disabled={isLoading} onClick={() => handleProgramKeahlianUpdateShow(item)}>
                                                                     {isLoading ? <Spinner size="sm" /> : <PencilFill />}
                                                                 </Button>
-                                                                <Button variant="outline-danger" disabled={isLoading} onClick={() => handleProgramKeahlianDestroy(item)}>
-                                                                    {isLoading ? <Spinner size="sm" /> : <TrashFill />}
-                                                                </Button>
+                                                                {isKepalaSekolah(userData) && (
+                                                                    <Button variant="outline-danger" disabled={isLoading} onClick={() => handleProgramKeahlianDestroy(item)}>
+                                                                        {isLoading ? <Spinner size="sm" /> : <TrashFill />}
+                                                                    </Button>
+                                                                )}
                                                             </div>
                                                         </td>
-                                                    )}
+                                                    ) : (isKepalaProgramKeahlian(userData, programKeahlianData.find(item => item?.users?.id === userData?.id)) && (
+                                                        <td>
+                                                            <div className="d-flex flex-column flex-md-row align-items-center justify-content-center gap-1">
+                                                                -
+                                                            </div>
+                                                        </td>
+                                                    ))}
                                                 </tr>
                                             ))
                                         ) : (
                                             <tr>
-                                                <td colSpan={isKepalaSekolah(userData) ? 5 : 4} className="text-center">Tidak ada data program keahlian.</td>
+                                                <td colSpan={(isKepalaSekolah(userData) || isKepalaProgramKeahlian(userData, programKeahlianData.find(item => item?.users?.id === userData?.id))) ? 5 : 4} className="text-center">Tidak ada data program keahlian.</td>
                                             </tr>
                                         )}
                                     </tbody>
@@ -412,7 +420,7 @@ const PageProgramKeahlian = () => {
                     </Form.Group>
                     <Form.Group className="mb-3">
                         <Form.Label>Kepala Program Keahlian</Form.Label>
-                        <Form.Select onChange={(e) => setProgramKeahlianKepala(e.target.value)}>
+                        <Form.Select disabled={!isKepalaSekolah(userData)} onChange={(e) => setProgramKeahlianKepala(e.target.value)}>
                             <option value="0" selected>Select Kepala Program Keahlian</option>
                             {guruData?.map((item, index) => (item.id === programKeahlianUpdateShow["data"]?.users?.id || isGuru(item)) && (
                                 <option key={index} value={item.id} selected={item.id === programKeahlianUpdateShow["data"]?.users?.id}>{item.name}</option>
