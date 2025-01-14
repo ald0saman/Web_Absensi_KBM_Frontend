@@ -29,7 +29,7 @@ import { EyeFill, PlusLg } from "react-bootstrap-icons";
 import Swal from "sweetalert2";
 
 // Function
-import { isKepalaSekolah, isPiket } from "../../../../Function/checkPermission";
+import { isKepalaSekolah, isWaliKelas, isPiket } from "../../../../Function/checkPermission";
 
 const PageAbsensiGuruShow = () => {
     const navigate = useNavigate();
@@ -134,7 +134,7 @@ const PageAbsensiGuruShow = () => {
     const [absensiGuruStoreShow, setAbsensiGuruStoreShow] = useState(false);
 
     const handleAbsensiGuruStoreClose = () => {
-        if (!isKepalaSekolah(userData) && !isPiket(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData)) return 1;
 
         setAbsensiGuruStoreShow(false);
 
@@ -146,7 +146,7 @@ const PageAbsensiGuruShow = () => {
     }
 
     const handleAbsensiGuruStoreShow = () => {
-        if (!isKepalaSekolah(userData) && !isPiket(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData)) return 1;
 
         setAbsensiGuruStoreShow(true);
         
@@ -158,7 +158,7 @@ const PageAbsensiGuruShow = () => {
     }
 
     const handleAbsensiGuruStore = async () => {
-        if (!isKepalaSekolah(userData) && !isPiket(userData)) return 1;
+        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData)) return 1;
 
         const regexMataPelajaran = /^[a-zA-Z .]+$/;
         
@@ -283,7 +283,7 @@ const PageAbsensiGuruShow = () => {
                                         <Form.Group className="w-100">
                                             <Form.Control type="date" placeholder="Search" defaultValue={dateToday} onChange={handleAbsensiGuruDateChange} />
                                         </Form.Group>
-                                        {(isKepalaSekolah(userData) || isPiket(userData)) && (
+                                        {(isKepalaSekolah(userData) || isWaliKelas(userData, kelasData) || isPiket(userData)) && (
                                             <Button variant="outline-success" disabled={isLoading} onClick={handleAbsensiGuruStoreShow}>
                                                 {isLoading ? <Spinner size="sm" /> : <PlusLg />}
                                             </Button>
