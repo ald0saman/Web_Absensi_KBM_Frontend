@@ -29,7 +29,7 @@ import { EyeFill, PlusLg } from "react-bootstrap-icons";
 import Swal from "sweetalert2";
 
 // Function
-import { isKepalaSekolah, isPiket } from "../../../../Function/checkPermission";
+import { isKepalaSekolah, isWaliKelas, isPiket } from "../../../../Function/checkPermission";
 
 const PageAbsensiSiswaShow = () => {
     const navigate = useNavigate();
@@ -138,7 +138,7 @@ const PageAbsensiSiswaShow = () => {
     const [absensiSiswaStore, setAbsensiSiswaStore] = useState(false);
 
     const handleAbsensiSiswaStoreClose = () => {
-        if (absensiSiswaData[jamPembelajaran] || (!isKepalaSekolah(userData) && !isPiket(userData))) return 1;
+        if (absensiSiswaData[jamPembelajaran] || (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData))) return 1;
 
         setAbsensiSiswaStore(false);
         setAbsensiSiswaFormData([]);
@@ -146,7 +146,7 @@ const PageAbsensiSiswaShow = () => {
     }
 
     const handleAbsensiSiswaStoreShow = () => {
-        if (absensiSiswaData[jamPembelajaran] || (!isKepalaSekolah(userData) && !isPiket(userData))) return 1;
+        if (absensiSiswaData[jamPembelajaran] || (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData))) return 1;
 
         setAbsensiSiswaStore(true);
         setAbsensiSiswaFormData([]);
@@ -154,7 +154,7 @@ const PageAbsensiSiswaShow = () => {
     }
 
     const handleAbsensiSiswaStore = async () => {
-        if (absensiSiswaData[jamPembelajaran] || (!isKepalaSekolah(userData) && !isPiket(userData))) return 1;
+        if (absensiSiswaData[jamPembelajaran] || (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData))) return 1;
 
         const fotoKegiatanFileTypes = ['image/jpeg', 'image/jpg', 'image/png'];
         const FotoKegiatanFileSizeM = 2 * 1024 * 1024; // 2 MB
@@ -291,7 +291,7 @@ const PageAbsensiSiswaShow = () => {
                                             <Link className="btn btn-outline-primary" to={`${process.env.REACT_APP_API_URL}/storage/activity-photos/absensi-siswa/${absensiSiswaData[jamPembelajaran][0]?.foto_kegiatan}`} target="_blank">
                                                 {isLoading ? <Spinner size="sm" /> : <EyeFill />}
                                             </Link>
-                                        ) : ((isKepalaSekolah(userData) || isPiket(userData)) && (
+                                        ) : ((isKepalaSekolah(userData) || isWaliKelas(userData, kelasData) || isPiket(userData)) && (
                                             <Button variant="outline-success" disabled={isLoading || absensiSiswaData[jamPembelajaran]} onClick={handleAbsensiSiswaStoreShow}>
                                                 {isLoading ? <Spinner size="sm" /> : <PlusLg />}
                                             </Button>
