@@ -138,7 +138,7 @@ const PageAbsensiGuruShow = () => {
     const [absensiGuruStoreShow, setAbsensiGuruStoreShow] = useState(false);
 
     const handleAbsensiGuruStoreClose = () => {
-        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData)) return 1;
+        if (isLoading && !isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData)) return 1;
 
         setAbsensiGuruStoreShow(false);
 
@@ -150,7 +150,7 @@ const PageAbsensiGuruShow = () => {
     }
 
     const handleAbsensiGuruStoreShow = () => {
-        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData)) return 1;
+        if (isLoading && !isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData)) return 1;
 
         setAbsensiGuruStoreShow(true);
         
@@ -162,7 +162,7 @@ const PageAbsensiGuruShow = () => {
     }
 
     const handleAbsensiGuruStore = async () => {
-        if (!isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData)) return 1;
+        if (isLoading && !isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData) && !isPiket(userData)) return 1;
 
         const regexMataPelajaran = /^[a-zA-Z .]+$/;
         
