@@ -307,17 +307,28 @@ const PageAbsensiGuruShow = () => {
         setIsLoading(true);
 
         axios.defaults.headers.common['Authorization'] = `Bearer ${accessToken}`;
-        axios.defaults.headers.common['Accept'] = `application/pdf`;
+        axios.defaults.headers.common['Accept'] = `application/json`;
         await axios.get(`${process.env.REACT_APP_API_URL}/api/absensi/guru/download/${tanggalAwal}/${tanggalAkhir}/${kelasData?.id}`).then((res) => {
             setIsLoading(false);
+
+            const fileUrl = res.data.redirect;
+            const fileName = fileUrl.split('/').pop();
+            const link = document.createElement('a');
+    
+            link.href = fileUrl;
+            link.download = fileName;
+    
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }).catch((err) => {
             setIsLoading(false);
 
-            if (err.request.status === 422) {
+            if (err?.request?.status === 422) {
                 return Swal.fire({ title: "Oops!", text:  err?.response?.data?.message, icon: "error" })
-            } else if (err.request.status === 404) {
+            } else if (err?.request?.status === 404) {
                 return Swal.fire({ title: "Oops!", text:  err?.response?.data?.message, icon: "error" })
-            } else if (err.request.status !== 0) {
+            } else {
                 return Swal.fire({title: "Oops!", text: "Something went wrong, please try again later.", icon: "error" });
             }
         })
@@ -394,35 +405,39 @@ const PageAbsensiGuruShow = () => {
                                 </Table>
                             </div>
                         </div>
-                        <div className="card mb-4 absensi-guru-download-card">
-                            <div className="card-body d-sm-flex d-block align-items-center justify-content-between">
-                                <div className="d-sm-flex d-block gap-md-3 align-items-center justify-content-center">
-                                    <Form.Group className="mb-3 mb-md-0">
-                                        {/* <Form.Label>Tanggal Awal</Form.Label> */}
-                                        <Form.Control type="date" onChange={(e) => setTanggalAwal(e.target.value)} defaultValue={dateToday} />
-                                    </Form.Group>
-                                    <p className="m-0 p-0 fs-2 d-none d-md-block">-</p>
-                                    <Form.Group className="mb-3 mb-md-0">
-                                        {/* <Form.Label>Tanggal Akhir</Form.Label> */}
-                                        <Form.Control type="date" onChange={(e) => setTanggalAkhir(e.target.value)} />
-                                    </Form.Group>
-                                </div>
-                                <div>
-                                    <Button variant="outline-success" className="w-100" disabled={isLoading} onClick={handleAbsensiGuruDownload}>
-                                        {isLoading ? <Spinner size="sm" /> : <Download />}
-                                    </Button>
+                        {(isKepalaSekolah(userData) || isWaliKelas(userData, kelasData)) && (
+                            <div className="card mb-4 absensi-guru-download-card">
+                                <div className="card-body d-sm-flex d-block align-items-center justify-content-between">
+                                    <div className="d-sm-flex d-block gap-md-3 align-items-center justify-content-center">
+                                        <Form.Group className="mb-3 mb-md-0">
+                                            {/* <Form.Label>Tanggal Awal</Form.Label> */}
+                                            <Form.Control type="date" onChange={(e) => setTanggalAwal(e.target.value)} defaultValue={dateToday} />
+                                        </Form.Group>
+                                        <p className="m-0 p-0 fs-2 d-none d-md-block">-</p>
+                                        <Form.Group className="mb-3 mb-md-0">
+                                            {/* <Form.Label>Tanggal Akhir</Form.Label> */}
+                                            <Form.Control type="date" onChange={(e) => setTanggalAkhir(e.target.value)} />
+                                        </Form.Group>
+                                    </div>
+                                    <div>
+                                        <Button variant="outline-success" className="w-100" disabled={isLoading} onClick={handleAbsensiGuruDownload}>
+                                            {isLoading ? <Spinner size="sm" /> : <Download />}
+                                        </Button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        )}
                     </div>
                 ) : (
                     <div className="body-wrapper-inner">
                         <Placeholder animation="glow">
                             <Placeholder className="card mb-4 absensi-guru-show-card" style={{ width: "100%", height: "500px" }} />
                         </Placeholder>
-                        <Placeholder animation="glow">
-                            <Placeholder className="card mb-4 absensi-guru-show-card" style={{ width: "100%", height: "75px" }} />
-                        </Placeholder>
+                        {(isKepalaSekolah(userData) || isWaliKelas(userData, kelasData)) && (
+                            <Placeholder animation="glow">
+                                <Placeholder className="card mb-4 absensi-guru-show-card" style={{ width: "100%", height: "75px" }} />
+                            </Placeholder>
+                        )}
                     </div>
                 )}
             </div>
