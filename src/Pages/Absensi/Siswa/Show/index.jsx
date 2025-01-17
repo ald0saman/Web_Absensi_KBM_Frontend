@@ -23,7 +23,7 @@ import { format, parseISO } from 'date-fns';
 import { id } from 'date-fns/locale';
 
 // React Bootstrap Icons
-import { EyeFill, PlusLg } from "react-bootstrap-icons";
+import { Download, EyeFill, PlusLg } from "react-bootstrap-icons";
 
 // Sweet Alert 2
 import Swal from "sweetalert2";
@@ -55,6 +55,10 @@ const PageAbsensiSiswaShow = () => {
     // Absensi Siswa Form Data
     const [absensiSiswaFormData, setAbsensiSiswaFormData] = useState([]);
     const [fotoKegiatanFiles, setFotoKegiatanFiles] = useState(null);
+
+    // Absensi Siswa Download
+    const [tanggalAwal, setTanggalAwal] = useState(dateToday);
+    const [tanggalAkhir, setTanggalAkhir] = useState(null);
 
     useEffect(() => {
         setUserData(JSON.parse(localStorage.getItem("usersData")));
@@ -252,6 +256,77 @@ const PageAbsensiSiswaShow = () => {
     // End of Absensi Siswa Store
 
 
+    // Absensi Siswa Download
+    const handleAbsensiSiswaDownload = async () => {
+        if (isLoading && !isKepalaSekolah(userData) && !isWaliKelas(userData, kelasData)) return 1;
+
+        const regexTanggal = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$/;
+
+        if (tanggalAwal === "" || tanggalAwal?.length === 0 || tanggalAwal === null || tanggalAwal === undefined) {
+            return Swal.fire({
+                title: "Oops!",
+                text: "Silahkan masukkan tanggal awal.",
+                icon: "error",
+            });
+        } else if (tanggalAwal && !regexTanggal.test(tanggalAwal)) {
+            return Swal.fire({
+                title: "Oops!",
+                text: "Tanggal awal harus berisi tanggal yang valid.",
+                icon: "error",
+            });
+        } else if (tanggalAkhir === "" || tanggalAkhir?.length === 0 || tanggalAkhir === null || tanggalAkhir === undefined) {
+            return Swal.fire({
+                title: "Oops!",
+                text: "Silahkan masukkan tanggal akhir.",
+                icon: "error",
+            });
+        } else if (tanggalAkhir && !regexTanggal.test(tanggalAkhir)) {
+            return Swal.fire({
+                title: "Oops!",
+                text: "Tanggal akhir harus berisi tanggal yang valid.",
+                icon: "error",
+            });
+        } else if (new Date(tanggalAkhir) < new Date(tanggalAwal)) {
+            return Swal.fire({
+                title: "Oops!",
+                text: "Tanggal akhir tidak boleh kurang dari tanggal awal.",
+                icon: "error",
+            });
+        }
+
+        setIsLoading(true);
+
+        axios.defaults.headers.common['Authorization'] = `Bearer ${accessToken}`;
+        axios.defaults.headers.common['Accept'] = `application/json`;
+        await axios.get(`${process.env.REACT_APP_API_URL}/api/absensi/siswa/download/${tanggalAwal}/${tanggalAkhir}/${kelasData?.id}`).then((res) => {
+            setIsLoading(false);
+
+            const fileUrl = res.data.redirect;
+            const fileName = fileUrl.split('/').pop();
+            const link = document.createElement('a');
+    
+            link.href = fileUrl;
+            link.download = fileName;
+    
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }).catch((err) => {
+            setIsLoading(false);
+
+            if (err?.request?.status === 422) {
+                return Swal.fire({ title: "Oops!", text:  err?.response?.data?.message, icon: "error" })
+            } else if (err?.request?.status === 404) {
+                return Swal.fire({ title: "Oops!", text:  err?.response?.data?.message, icon: "error" })
+            } else {
+                return Swal.fire({title: "Oops!", text: "Something went wrong, please try again later.", icon: "error" });
+            }
+        })
+        return 1;
+    }
+    // End of Absensi Siswa Download
+
+
     return (
         <section id="absensi-siswa-show" className="absensi-siswa-show">
             {/* SideBar */}
@@ -328,12 +403,39 @@ const PageAbsensiSiswaShow = () => {
                                 </Table>
                             </div>
                         </div>
+                        {(isKepalaSekolah(userData) || isWaliKelas(userData, kelasData)) && (
+                            <div className="card mb-4 absensi-siswa-download-card">
+                                <div className="card-body d-sm-flex d-block align-items-center justify-content-between">
+                                    <div className="d-sm-flex d-block gap-md-3 align-items-center justify-content-center">
+                                        <Form.Group className="mb-3 mb-md-0">
+                                            {/* <Form.Label>Tanggal Awal</Form.Label> */}
+                                            <Form.Control type="date" onChange={(e) => setTanggalAwal(e.target.value)} defaultValue={dateToday} />
+                                        </Form.Group>
+                                        <p className="m-0 p-0 fs-2 d-none d-md-block">-</p>
+                                        <Form.Group className="mb-3 mb-md-0">
+                                            {/* <Form.Label>Tanggal Akhir</Form.Label> */}
+                                            <Form.Control type="date" onChange={(e) => setTanggalAkhir(e.target.value)} />
+                                        </Form.Group>
+                                    </div>
+                                    <div>
+                                        <Button variant="outline-success" className="w-100" disabled={isLoading} onClick={handleAbsensiSiswaDownload}>
+                                            {isLoading ? <Spinner size="sm" /> : <Download />}
+                                        </Button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
                     </div>
                 ) : (
                     <div className="body-wrapper-inner">
                         <Placeholder animation="glow">
                             <Placeholder className="card mb-4 absensi-siswa-show-card" style={{ width: "100%", height: "500px" }} />
                         </Placeholder>
+                        {(isKepalaSekolah(userData) || isWaliKelas(userData, kelasData)) && (
+                            <Placeholder animation="glow">
+                                <Placeholder className="card mb-4 absensi-siswa-show-card" style={{ width: "100%", height: "75px" }} />
+                            </Placeholder>
+                        )}
                     </div>
                 )}
             </div>
