@@ -301,7 +301,7 @@ const PageAbsensiSiswaShow = () => {
         await axios.get(`${process.env.REACT_APP_API_URL}/api/absensi/siswa/download/${tanggalAwal}/${tanggalAkhir}/${kelasData?.id}`).then((res) => {
             setIsLoading(false);
 
-            const fileUrl = res.data.redirect;
+            const fileUrl = `${process.env.REACT_APP_CDN_URL}/download/absensi-siswa/${res.data.redirect}`;
             const fileName = fileUrl.split('/').pop();
             const link = document.createElement('a');
     
@@ -363,7 +363,7 @@ const PageAbsensiSiswaShow = () => {
                                             </Form.Select>
                                         </Form.Group>
                                         {absensiSiswaData[jamPembelajaran] && absensiSiswaData[jamPembelajaran].length > 0 ? (
-                                            <Link className="btn btn-outline-primary" to={`${process.env.REACT_APP_API_URL}/storage/activity-photos/absensi-siswa/${absensiSiswaData[jamPembelajaran][0]?.foto_kegiatan}`} target="_blank">
+                                            <Link className="btn btn-outline-primary" to={`${process.env.REACT_APP_CDN_URL}/activity-photos/absensi-siswa/${absensiSiswaData[jamPembelajaran][0]?.foto_kegiatan}`} target="_blank">
                                                 {isLoading ? <Spinner size="sm" /> : <EyeFill />}
                                             </Link>
                                         ) : ((isKepalaSekolah(userData) || isWaliKelas(userData, kelasData) || isPiket(userData)) && (

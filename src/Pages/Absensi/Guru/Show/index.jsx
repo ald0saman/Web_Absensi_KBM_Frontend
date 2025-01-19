@@ -311,7 +311,7 @@ const PageAbsensiGuruShow = () => {
         await axios.get(`${process.env.REACT_APP_API_URL}/api/absensi/guru/download/${tanggalAwal}/${tanggalAkhir}/${kelasData?.id}`).then((res) => {
             setIsLoading(false);
 
-            const fileUrl = res.data.redirect;
+            const fileUrl = `${process.env.REACT_APP_CDN_URL}/download/absensi-guru/${res.data.redirect}`;
             const fileName = fileUrl.split('/').pop();
             const link = document.createElement('a');
     
@@ -387,7 +387,7 @@ const PageAbsensiGuruShow = () => {
                                                     <td>{item?.keterangan}</td>
                                                     <td>
                                                         <div className="d-flex flex-column flex-md-row align-items-center justify-content-center gap-1">
-                                                            <Link className="btn btn-outline-primary" to={`${process.env.REACT_APP_API_URL}/storage/activity-photos/absensi-guru/${item?.foto_kegiatan}`} target="_blank">
+                                                            <Link className="btn btn-outline-primary" to={`${process.env.REACT_APP_CDN_URL}/activity-photos/absensi-guru/${item?.foto_kegiatan}`} target="_blank">
                                                                 <EyeFill />
                                                             </Link>
                                                         </div>
